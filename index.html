@@ -56,11 +56,14 @@
         --fs-xs: 12px;
         --fs-sm: 13px;
         --fs-base: 16px;
+        --fs-subhead: 18px;
         --fs-md: 20px;
         --fs-lg: 24px;
         --fs-xl: 32px;
         --fs-2xl: 48px;
+        --fs-display-sm: clamp(48px, 6vw, 92px);
         --fs-display: clamp(68px, 8vw, 120px);
+        --fs-display-lg: clamp(76px, 11vw, 176px);
       }
 
       :root[data-theme="dark"] {
@@ -184,6 +187,28 @@
       }
       #sound-hint.is-expired {
         opacity: 0;
+      }
+      #skip-intro {
+        color: var(--accent) !important;
+        background: transparent;
+        border: 1px solid var(--accent);
+        padding: 5px 11px;
+        font: 600 13px/1 "JetBrains Mono", monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        pointer-events: auto;
+        transition:
+          background-color 140ms ease,
+          color 140ms ease,
+          border-color 140ms ease;
+      }
+      #skip-intro:hover,
+      #skip-intro:focus-visible {
+        background-color: var(--accent) !important;
+        color: var(--on-accent) !important;
+        border-color: var(--accent);
+        outline: none;
       }
       #line-1 {
         color: var(--on-surface) !important;
@@ -321,6 +346,14 @@
                 >
               </div>
             </div>
+            <button
+              id="skip-intro"
+              type="button"
+              class="pointer-events-auto cursor-pointer font-mono font-semibold tracking-widest text-[13px] uppercase"
+              aria-label="Skip intro animation"
+            >
+              SKIP INTRO -&gt;
+            </button>
           </div>
           <!-- SVG DRAFTING CANVAS (1200x675 Viewbox for perfect coordinate pinning) -->
           <svg
@@ -480,12 +513,10 @@
                 aria-label="Switch color theme"
                 aria-pressed="false"
               >
-                <span data-theme-choice="light">LIGHT</span
-                ><span data-theme-choice="dark">DARK</span>
-              </button></span
-            ></span
-          >
-        </header>
+                <span data-theme-choice="light">LIGHT</span><span class="theme-toggle-sep" aria-hidden="true">|</span><span data-theme-choice="dark">DARK</span>
+              </button></span>
+            </span>
+          </header>
         <div class="hero-layout">
           <aside class="hero-index hero-reveal" style="--reveal-delay: 80ms">
             <span class="hero-index-number">01</span
@@ -496,7 +527,7 @@
             <p class="hero-kicker">CSE // AI &amp; Machine Learning</p>
             <h1 id="hero-title">ARIN<br /><em>PATEL</em></h1>
             <div class="hero-datum" aria-hidden="true">
-              <span></span><span>CAP_HT +104</span><span></span>
+              <span></span><span></span><span></span>
             </div>
             <p class="hero-role">AI/ML + Software Developer</p>
             <p class="hero-positioning">
@@ -536,7 +567,7 @@
               <div><span>STAGE</span><strong>2ND YEAR / 3RD SEM</strong></div>
               <div><span>STATUS</span><strong>OPEN TO INTERNSHIPS</strong></div>
             </div>
-            
+            <span class="hero-coordinate" aria-hidden="true">x: 0600.00 / y: 0337.50</span>
           </div>
         </div>
         <span class="hero-links-label hero-reveal" style="--reveal-delay: 340ms"
@@ -644,7 +675,7 @@
             ></div>
             <form class="about-chat-form" id="about-chat-form">
               <label class="about-chat-prompt" for="about-chat-input"
-                >&gt; QUERY:</label
+                >&gt; ASK ARIN:</label
               >
               <input
                 id="about-chat-input"
@@ -653,7 +684,7 @@
                 autocomplete="off"
                 placeholder="Enter a profile query..."
               />
-              <button type="submit">[ SEND ]</button>
+              <button type="submit">[ ASK ]</button>
             </form>
             <div
               class="about-chat-suggestions"
@@ -1202,7 +1233,7 @@
                 </div>
               </div>
               <div class="achievement-meta">
-                JULY 19, 2026 · COMPETED AMONG 5,25,000+ STUDENTS FROM 48,500+
+                JULY 19, 2026 · COMPETED AMONG 525,000+ STUDENTS FROM 48,500+
                 INSTITUTIONS
               </div>
             </article>
@@ -1493,8 +1524,7 @@
         padding: 10px 0;
         background: var(--surface);
         border: 1px solid var(--border-subtle);
-        border-radius: 4px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        border-radius: 0;
         opacity: 0;
         pointer-events: none;
         transform: translate(8px, -50%);
@@ -1617,7 +1647,7 @@
         min-height: 100%;
         max-width: 1600px;
         margin: 0 auto;
-        padding: 40px 48px 32px;
+        padding: 40px 72px 32px 48px;
         display: flex;
         flex-direction: column;
       }
@@ -1681,7 +1711,7 @@
         background: transparent;
         color: var(--on-surface-secondary);
         font:
-          500 13px/1 "JetBrains Mono",
+          500 var(--fs-sm)/1 "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -1703,11 +1733,11 @@
       .theme-toggle:hover::after {
         opacity: 1;
       }
-      .theme-toggle span {
+      .theme-toggle span[data-theme-choice] {
         position: relative;
         padding: 7px 9px 6px;
       }
-      .theme-toggle span:first-child {
+      .theme-toggle span[data-theme-choice]:first-child {
         clip-path: polygon(
           0 0,
           calc(100% - 4px) 0,
@@ -1716,8 +1746,14 @@
           0 100%
         );
       }
-      .theme-toggle span:last-child {
+      .theme-toggle span[data-theme-choice]:last-child {
         clip-path: polygon(4px 0, 100% 0, 100% 100%, 0 100%, 0 4px);
+      }
+      .theme-toggle-sep {
+        opacity: 0.4;
+        font-size: var(--fs-xs);
+        user-select: none;
+        padding: 0 1px;
       }
       .theme-toggle span[data-active="true"] {
         color: var(--on-surface);
@@ -1758,7 +1794,7 @@
         padding-top: 7px;
         color: var(--accent);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.12em;
       }
@@ -1793,7 +1829,7 @@
         position: relative;
         margin: 0;
         font:
-          800 clamp(76px, 11vw, 176px)/0.78 "Barlow Condensed",
+          800 var(--fs-display-lg)/0.78 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.015em;
         text-transform: uppercase;
@@ -1811,7 +1847,7 @@
         margin: 32px 0 22px;
         color: var(--accent);
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.12em;
       }
@@ -1827,13 +1863,12 @@
           700 clamp(20px, 2.2vw, 32px)/1 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.04em;
-        text-transform: uppercase;
       }
       .hero-positioning {
         max-width: 500px;
         margin: 0;
         font:
-          400 18px/1.55 "Geist",
+          400 var(--fs-subhead)/1.55 "Geist",
           sans-serif;
       }
       .hero-actions {
@@ -1850,7 +1885,7 @@
         color: var(--on-surface);
         border: 1px solid var(--border);
         font:
-          600 13px "JetBrains Mono",
+          600 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
         text-decoration: none;
@@ -1868,18 +1903,19 @@
         pointer-events: none;
         transition: opacity 120ms ease;
       }
-      .hero-actions a:hover,
-      .hero-actions a:focus-visible {
-        color: var(--accent);
-        background-color: var(--hover-surface);
+      .hero-action-primary {
+        background: var(--accent);
+        color: var(--on-accent);
+        border-color: var(--accent);
       }
-      .hero-actions a:hover::after,
-      .hero-actions a:focus-visible::after {
-        opacity: 1;
+      .hero-action-primary b {
+        color: var(--on-accent);
       }
-      .hero-actions a:focus-visible {
-        outline: 1px solid var(--focus-ring);
-        outline-offset: 2px;
+      .hero-action-primary:hover,
+      .hero-action-primary:focus-visible {
+        background: color-mix(in srgb, var(--accent) 88%, #000);
+        color: var(--on-accent);
+        border-color: var(--accent);
       }
       .hero-actions b {
         color: var(--accent);
@@ -1891,7 +1927,7 @@
         margin-top: 28px;
         color: var(--on-surface-muted);
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
       }
@@ -1922,7 +1958,7 @@
         padding-bottom: 12px;
         color: var(--on-surface-muted);
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.12em;
       }
@@ -1944,14 +1980,14 @@
       .hero-spec-list span {
         color: var(--on-surface-muted);
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.12em;
       }
       .hero-spec-list strong {
         color: var(--on-surface);
         font:
-          600 13px "JetBrains Mono",
+          600 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.06em;
       }
@@ -1961,6 +1997,7 @@
           500 var(--fs-xs) "JetBrains Mono",
           monospace;
         letter-spacing: 0.08em;
+        text-transform: none;
         opacity: 0.45;
       }
       .hero-links-label {
@@ -1969,7 +2006,7 @@
         margin: 0 auto -4px;
         color: var(--on-surface-muted);
         font:
-          500 12px/1.5 "JetBrains Mono",
+          500 var(--fs-xs)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.14em;
       }
@@ -1991,7 +2028,7 @@
         padding: 10px 18px;
         color: var(--on-surface);
         border: 1px solid var(--border-subtle);
-        border-radius: 2px;
+        border-radius: 0;
         font:
           600 var(--fs-sm) "JetBrains Mono",
           monospace;
@@ -2078,7 +2115,7 @@
           bottom: 16px;
         }
         .hero-hud {
-          font-size: 13px;
+          font-size: var(--fs-sm);
         }
         .hero-hud b {
           display: none;
@@ -2106,7 +2143,7 @@
           font-size: clamp(76px, 25vw, 120px);
         }
         .hero-kicker {
-          font-size: 13px;
+          font-size: var(--fs-sm);
           line-height: 1.7;
         }
         .hero-role {
@@ -2114,7 +2151,7 @@
           line-height: 1.05;
         }
         .hero-positioning {
-          font-size: 16px;
+          font-size: var(--fs-base);
         }
         .hero-actions {
           flex-direction: column;
@@ -2175,7 +2212,7 @@
       .about-skill-grid span {
         color: var(--accent);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.13em;
         text-transform: uppercase;
@@ -2183,7 +2220,7 @@
       .about-heading h2 {
         margin: 20px 0 0;
         font:
-          800 clamp(64px, 8vw, 120px)/0.8 "Barlow Condensed",
+          800 var(--fs-display)/0.8 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.015em;
         text-transform: uppercase;
@@ -2208,7 +2245,7 @@
         margin: 18px 0 0;
         color: var(--on-surface-secondary);
         font:
-          400 18px/1.6 "Geist",
+          400 var(--fs-subhead)/1.6 "Geist",
           sans-serif;
       }
       .about-profile {
@@ -2226,7 +2263,7 @@
       .about-panel-head strong {
         color: var(--on-surface-muted);
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
       }
@@ -2246,13 +2283,13 @@
       }
       .about-profile dt {
         color: var(--on-surface-muted);
-        font-size: 13px;
+        font-size: var(--fs-sm);
       }
       .about-profile dd {
         margin: 0;
         color: var(--on-surface);
         font:
-          600 13px/1.35 "JetBrains Mono",
+          600 var(--fs-sm)/1.35 "JetBrains Mono",
           monospace;
         letter-spacing: 0.06em;
       }
@@ -2278,7 +2315,7 @@
       .about-skill-grid strong {
         color: var(--on-surface);
         font:
-          700 18px/1.05 "Barlow Condensed",
+          700 var(--fs-subhead)/1.05 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -2286,7 +2323,7 @@
       .about-journey-grid span,
       .about-skill-grid span {
         color: var(--on-surface-muted);
-        font-size: 13px;
+        font-size: var(--fs-sm);
       }
       .about-skills {
         grid-column: 9 / span 4;
@@ -2309,7 +2346,7 @@
         border-bottom: 0;
       }
       .about-skill-grid strong {
-        font-size: 16px;
+        font-size: var(--fs-base);
       }
       @media (max-width: 1279px) {
         .about-inner {
@@ -2356,7 +2393,7 @@
           margin-top: 52px;
         }
         .about-intro p {
-          font-size: 16px;
+          font-size: var(--fs-base);
         }
         .about-profile {
           margin-top: 44px;
@@ -2459,7 +2496,7 @@
       .about-spec-row > span {
         color: var(--accent);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.12em;
       }
@@ -2467,7 +2504,7 @@
         margin: 0;
         color: var(--on-surface-secondary);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.05em;
       }
@@ -2550,7 +2587,7 @@
         border-bottom: 1px solid var(--border-subtle);
         color: var(--on-surface);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
       }
@@ -2563,7 +2600,7 @@
         flex: 0 0 auto;
         color: var(--on-surface-muted);
         font-weight: 500;
-        font-size: 13px;
+        font-size: var(--fs-sm);
       }
       .about-chat-status {
         display: inline-block;
@@ -2598,7 +2635,7 @@
         max-width: 92%;
         color: var(--on-surface-secondary);
         font:
-          400 13px/1.6 "JetBrains Mono",
+          400 var(--fs-sm)/1.6 "JetBrains Mono",
           monospace;
         letter-spacing: 0.02em;
       }
@@ -2625,11 +2662,14 @@
         display: block;
         margin-bottom: 3px;
         color: var(--accent);
-        font-size: 13px;
+        font-size: var(--fs-sm);
         letter-spacing: 0.12em;
       }
       .about-chat-message.bot::before {
         content: "INSTRUMENT // RESPONSE";
+      }
+      .about-chat-message.info::before {
+        content: "INSTRUMENT // STATUS";
       }
       .about-chat-message.user::before {
         content: "LOCAL // QUERY";
@@ -2681,9 +2721,9 @@
         padding: 12px 14px;
         margin-top: 14px;
         border: 2px solid var(--accent);
-        border-radius: 4px;
+        border-bottom: none;
+        border-radius: 0;
         background: var(--surface-secondary);
-        box-shadow: 0 2px 8px rgba(40, 82, 235, 0.1);
       }
       .about-chat-prompt,
       .about-chat-form input {
@@ -2702,7 +2742,7 @@
         min-width: 0;
         padding: 8px 12px;
         border: 1px solid var(--border-subtle);
-        border-radius: 2px;
+        border-radius: 0;
         outline: 0;
         background: var(--surface);
       }
@@ -2766,15 +2806,18 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 10px;
-        padding-top: 20px;
-        border-top: 1px dashed var(--border-subtle);
+        margin-top: 0;
+        padding: 10px 14px 12px;
+        border: 2px solid var(--accent);
+        border-top: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+        border-radius: 0;
+        background: var(--surface-secondary);
       }
       .about-chat-suggestions button {
         position: relative;
         color: var(--on-surface-muted);
         font:
-          500 13px/1.4 "JetBrains Mono",
+          500 var(--fs-sm)/1.4 "JetBrains Mono",
           monospace;
         letter-spacing: 0.04em;
         text-align: left;
@@ -2879,7 +2922,7 @@
           gap: 10px;
         }
         .about-spec-row p {
-          font-size: 13px;
+          font-size: var(--fs-sm);
         }
         .about-chat {
           margin-top: 44px;
@@ -2917,7 +2960,7 @@
         grid-column: 1;
         margin: 18px 0 0;
         font:
-          800 clamp(48px, 5vw, 82px)/0.82 "Barlow Condensed",
+          800 var(--fs-display-sm)/0.82 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.015em;
         text-transform: uppercase;
@@ -2933,7 +2976,7 @@
         align-self: end;
         color: var(--on-surface-muted);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
       }
@@ -3081,7 +3124,7 @@
       .project-entry-status {
         color: var(--accent);
         font:
-          500 13px/1.5 "JetBrains Mono",
+          500 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.13em;
         text-transform: uppercase;
@@ -3089,7 +3132,7 @@
       .projects-heading h2 {
         margin: 20px 0 0;
         font:
-          800 clamp(68px, 8vw, 124px)/0.8 "Barlow Condensed",
+          800 var(--fs-display)/0.8 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.015em;
         text-transform: uppercase;
@@ -3174,7 +3217,7 @@
       .project-entry-head strong {
         color: var(--on-surface);
         font:
-          600 13px "JetBrains Mono",
+          600 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
       }
@@ -3202,7 +3245,7 @@
       .project-featured h3 {
         margin: 16px 0 20px;
         font:
-          800 clamp(48px, 6vw, 92px)/0.8 "Barlow Condensed",
+          800 var(--fs-display-sm)/0.8 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.015em;
         overflow-wrap: anywhere;
@@ -3212,7 +3255,7 @@
         margin: 0;
         color: var(--on-surface-secondary);
         font:
-          400 18px/1.55 "Geist",
+          400 var(--fs-subhead)/1.55 "Geist",
           sans-serif;
       }
       .project-stack {
@@ -3224,7 +3267,7 @@
       .project-stack strong {
         color: var(--on-surface);
         font:
-          600 13px/1.6 "JetBrains Mono",
+          600 var(--fs-sm)/1.6 "JetBrains Mono",
           monospace;
         letter-spacing: 0.06em;
         overflow-wrap: anywhere;
@@ -3249,7 +3292,7 @@
       }
       .project-featured-mark b {
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.12em;
       }
@@ -3275,7 +3318,7 @@
         color: var(--accent);
         border: 1px solid var(--accent);
         font:
-          600 13px/1.5 "JetBrains Mono",
+          600 var(--fs-sm)/1.5 "JetBrains Mono",
           monospace;
         letter-spacing: 0.13em;
         text-decoration: none;
@@ -3339,7 +3382,7 @@
       .project-archive-head strong {
         color: var(--on-surface-muted);
         font:
-          500 13px "JetBrains Mono",
+          500 var(--fs-sm) "JetBrains Mono",
           monospace;
         letter-spacing: 0.1em;
       }
@@ -3352,14 +3395,12 @@
         padding: 20px 18px;
         margin-bottom: 8px;
         border: 1px solid var(--border-subtle);
-        border-radius: 4px;
+        border-radius: 0;
         background: var(--surface);
         transition:
           background-color 140ms ease,
           color 140ms ease,
-          border-color 140ms ease,
-          box-shadow 140ms ease,
-          transform 140ms ease;
+          border-color 140ms ease;
         cursor: pointer;
       }
       .project-entry::before,
@@ -3422,8 +3463,6 @@
       .project-entry:focus-visible {
         background: var(--hover-surface);
         border-color: var(--accent);
-        box-shadow: 0 4px 16px rgba(40, 82, 235, 0.12);
-        transform: translateY(-2px);
       }
       .project-entry:hover .project-number {
         color: var(--on-surface);
@@ -3431,7 +3470,7 @@
       .project-number {
         color: var(--accent);
         font:
-          800 48px/0.8 "Barlow Condensed",
+          800 var(--fs-2xl)/0.8 "Barlow Condensed",
           sans-serif;
         transition: color 140ms ease;
       }
@@ -3458,26 +3497,37 @@
         gap: 8px;
         padding: 8px 14px;
         border: 1px solid var(--accent);
-        border-radius: 3px;
-        background: var(--accent);
-        color: var(--on-accent);
+        border-radius: 0;
+        background: transparent;
+        color: var(--accent);
         font-weight: 700;
         font-size: var(--fs-sm);
         text-align: right;
-        transition: all 140ms ease;
+        transition:
+          background-color 140ms ease,
+          color 140ms ease,
+          border-color 140ms ease;
       }
       .project-entry-status::after {
         content: "->";
         display: inline-block;
-        color: var(--on-accent);
+        color: var(--accent);
         opacity: 0.9;
         transform: translateX(0);
         transition:
+          color 140ms ease,
           opacity 180ms ease,
           transform 180ms ease;
       }
+      .project-entry:hover .project-entry-status,
+      .project-entry:focus-visible .project-entry-status {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
       .project-entry:hover .project-entry-status::after,
+      .project-entry:focus-visible .project-entry-status::after,
       .project-entry[data-open="true"] .project-entry-status::after {
+        color: var(--on-accent);
         opacity: 1;
         transform: translateX(3px);
       }
@@ -3522,7 +3572,8 @@
         opacity: 1;
       }
       .project-entry[data-open="true"] .project-entry-status {
-        color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
       }
       @media (max-width: 1279px) {
         .projects-inner {
@@ -3980,7 +4031,7 @@
           700 22px/1.1 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0.02em;
-        text-transform: uppercase;
+        text-transform: none;
         margin: 0;
       }
       .cert-issuer,
@@ -4699,19 +4750,19 @@
       }
       .footer-watermark {
         position: absolute;
-        top: 43%;
+        top: 22%;
         left: 50%;
         z-index: 0;
         color: transparent;
         font:
-          900 26vw/0.72 "Barlow Condensed",
+          900 22vw/0.72 "Barlow Condensed",
           sans-serif;
         letter-spacing: 0;
         text-align: center;
         white-space: nowrap;
         -webkit-text-stroke: 1px var(--border-subtle);
         transform: translate(-50%, -50%);
-        opacity: 0.38;
+        opacity: 0.12;
         pointer-events: none;
       }
       .footer-inner {
@@ -5770,6 +5821,7 @@
             "REACT NATIVE/EXPO · NEXT.JS · FASTAPI · SUPABASE/POSTGIS · QWEN3-VL-8B · WHISPER · MINILM",
           status: "TEAM PROJECT // SIH 2026",
           mark: "MOBILE LEAD // CLUSTERING / MAPS",
+          repoUrl: "",
         },
         {
           id: 3,
@@ -5817,8 +5869,10 @@
               <span>STATUS // ${project.status}</span>
               ${
                 project.liveUrl
-                  ? `<a href="${project.liveUrl}" target="_blank" rel="noreferrer">LIVE DEMO -&gt;</a>`
-                  : "<span>LINKS // NOT CONFIGURED</span>"
+                  ? `<a href="${project.liveUrl}" target="_blank" rel="noreferrer">VIEW PROJECT -&gt;</a>`
+                  : project.repoUrl
+                    ? `<a href="${project.repoUrl}" target="_blank" rel="noreferrer">VIEW SOURCE -&gt;</a>`
+                    : "<span>LINKS // NOT CONFIGURED</span>"
               }
             </div>
           </article>
@@ -6014,7 +6068,7 @@
 
       function typeChatGreeting() {
         const message = document.createElement("p");
-        message.className = "about-chat-message bot";
+        message.className = "about-chat-message info";
         aboutChatLog.appendChild(message);
         const greeting =
           "Profile interface ready. Ask about Arin's projects, learning path, coding focus, or internship status.";
@@ -6106,11 +6160,27 @@
         });
       });
 
-      // Mount the next section after the existing 5.0s intro has completed.
-      window.setTimeout(() => {
+      // Mount the next section after intro completion or when visitor skips.
+      let introHandoffTimeoutId = null;
+
+      function completeIntroHandoff() {
+        if (introHandedOff) return;
+        introHandedOff = true;
+        isRunning = false;
+
+        if (introHandoffTimeoutId) {
+          window.clearTimeout(introHandoffTimeoutId);
+          introHandoffTimeoutId = null;
+        }
+        if (animReqId) {
+          window.cancelAnimationFrame(animReqId);
+          animReqId = null;
+        }
+
         const hero = document.getElementById("portfolio-hero");
         const stage = document.getElementById("stage");
         if (!hero || !stage) return;
+
         hero.classList.add("is-visible");
         typeChatGreeting();
         stage.style.opacity = "0";
@@ -6118,20 +6188,10 @@
         stage.style.display = "none"; // fully remove from layout/paint, not just hidden
         document.body.style.overflow = "hidden";
 
-        // BUGFIX: the intro's window-level pointerdown/keydown listeners
-        // (and the stage click listener) were never removed, so any click,
-        // tap, or key press on the *loaded portfolio* re-triggered
-        // startAnimation() — replaying the intro's oscillators/noise buffers
-        // silently behind the page (audible "bg" sound) and re-running its
-        // requestAnimationFrame loop, which is what made scrolling feel
-        // janky. Tear everything down once, here, when the handoff happens.
-        introHandedOff = true;
-        isRunning = false;
-        if (animReqId) cancelAnimationFrame(animReqId);
-        animReqId = null;
         audio.stopAll();
         audio.enabled = false; // belt-and-suspenders: no further sounds can fire
-        microNodesLayer.replaceChildren();
+        if (microNodesLayer) microNodesLayer.replaceChildren();
+
         window.removeEventListener("pointerdown", ensureAudioAndRun);
         window.removeEventListener("keydown", handleIntroKeydown);
         window.removeEventListener(
@@ -6140,7 +6200,21 @@
         );
         window.removeEventListener("load", handleIntroLoad);
         stage.removeEventListener("click", handleStageClick);
-      }, 5050);
+      }
+
+      introHandoffTimeoutId = window.setTimeout(completeIntroHandoff, 5050);
+
+      const skipIntroBtn = document.getElementById("skip-intro");
+      if (skipIntroBtn) {
+        skipIntroBtn.addEventListener("pointerdown", (event) => {
+          event.stopPropagation();
+        });
+        skipIntroBtn.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          completeIntroHandoff();
+        });
+      }
     </script>
     <script
       defer
@@ -6243,13 +6317,17 @@
 
           const sectionObserver = new IntersectionObserver(
             (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  setActiveIndexLink(entry.target.id);
-                }
-              });
+              const intersecting = entries.filter((entry) => entry.isIntersecting);
+              if (intersecting.length > 0) {
+                intersecting.sort(
+                  (a, b) =>
+                    Math.abs(a.boundingClientRect.top) -
+                    Math.abs(b.boundingClientRect.top)
+                );
+                setActiveIndexLink(intersecting[0].target.id);
+              }
             },
-            { root: hero, rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+            { root: hero, rootMargin: "-25% 0px -55% 0px", threshold: 0.1 },
           );
           sectionEls.forEach((el) => sectionObserver.observe(el));
 
